@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VTcrGbUxcxYqNRs5JpbpS1Nb9TIerQz/fszL/N+bnHU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LNbTIDIJeFvxB0zoVQsgbF4J0dxi47BuPFnrMwrqyBQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1405,14 +1405,14 @@ function pfRun(next){ const u = UI[lang], L = $('#pf-l'), S = sections(), nx = S
     t += fast ? 20 : 100; });
   PF.T.push(setTimeout(()=>{ st.innerHTML = '<b>'+esc(u.pfDone)+'</b>'; sv.disabled = false; PF.ready = true; sv.focus({preventScroll:true}); }, t + 150)); }
 // kaydet: kısa bir onay, sonra sıradaki iş
-function pfSave(){ if(!PF || !PF.ready) return; PF.ready = false; const u = UI[lang]; $('#pf-f .ps').disabled = true; $('#pf-st').innerHTML = '<b>'+esc(u.pfSaved)+'</b>'; PF.T.push(setTimeout(pfEnd, 900)); }
+function pfSave(){ if(!PF || !PF.ready) return; PF.ready = false; const u = UI[lang]; $('#pf-f .ps').disabled = true; $('#pf-st').innerHTML = '<b>'+esc(u.pfSaved)+'</b>'; PF.T.push(setTimeout(pfEnd, 2600)); }
 function pfEnd(){ if(!PF) return; PF.T.forEach(clearTimeout); const n = PF.next; PF = null; $('#pf').hidden = true; go(n); }
 function pfStay(){ if(!PF) return; PF.T.forEach(clearTimeout); PF = null; $('#pf').hidden = true; if(PF_RET && PF_RET.focus) try{ PF_RET.focus({preventScroll:true}); }catch(e){} }
 $('#pf-f').addEventListener('click', e=>{ const b = e.target.closest('[data-pf]'); if(!b) return; if(b.dataset.pf==='go') pfSave(); else pfStay(); });
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#nx-go'); if(b){ e.preventDefault(); pfRun(b.dataset.next); } });
 $('#pf').addEventListener('pointerdown', e=>{ if(e.target.id==='pf') pfStay(); });
 /* ---------- küçük sürprizler ---------- */
-function toast(msg){ const T = $('#toast'); T.querySelector('span').textContent = msg; T.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(()=>T.classList.remove('on'), 3200); }
+function toast(msg){ const T = $('#toast'); T.querySelector('span').textContent = msg; T.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(()=>T.classList.remove('on'), Math.min(8000, Math.max(4000, msg.length*70))); }
 function vcf(){ const v = ['BEGIN:VCARD','VERSION:3.0','N:Özgen;Rayme;;;','FN:Rayme Özgen','TITLE:'+(lang==='tr' ? 'Görsel İletişim Tasarımcısı' : 'Visual Communication Designer'),'ADR;TYPE=WORK:;;;Ankara;;;'+(lang==='tr' ? 'Türkiye' : 'Türkiye'),
     'EMAIL;TYPE=INTERNET:raymeozgen\u0040gmail.com','URL:https://raymeozgen.github.io/rayportfolyo/','X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/rayme-ozgen-6a9b15262/','END:VCARD'].join('\r\n');
   const u = URL.createObjectURL(new Blob([v], {type:'text/vcard'})); download(u, 'Rayme_Ozgen.vcf'); setTimeout(()=>URL.revokeObjectURL(u), 4000); toast(UI[lang].vcfOk); }
