@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KoCUiX1qSGikyMpFCd39DPQMmGe6ry4KMHaHTYVwMpM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hu5VtpRNr7TqJ6+h9B7xd+ZCkqPx5NJx/mfgHl308mo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Rayme Özgen, grafik tasarımcı. Marka kimliği, basılı işler, afiş, katalog ve dijital uygulamalar. Ankara.">
@@ -103,6 +103,40 @@ body:not(.tool-H):not(.tool-I) [data-tag], body:not(.tool-H):not(.tool-I) [data-
 @keyframes shkIn{from{opacity:0;transform:translateY(16px) scale(.9)}}
 @keyframes shkWig{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-7deg)}92%{transform:rotate(6deg)}95%{transform:rotate(-4deg)}98%{transform:rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){#shk{animation:none}}
+/* Rayme'nin imleci: dosyada ikinci bir kullanıcı gibi gezer */
+#mate{position:fixed;left:0;top:0;z-index:58;pointer-events:none;will-change:transform}
+#mate[hidden],#mate-box[hidden]{display:none}
+#mate svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+#mate b{position:absolute;left:16px;top:20px;background:var(--red);color:#fff;font:600 12px/1 var(--f);letter-spacing:0;padding:4px 8px;border-radius:4px 10px 10px 10px;white-space:nowrap}
+#mate .mb{position:absolute;left:16px;top:44px;width:max-content;max-width:min(260px,70vw);background:var(--panel);color:var(--ink);border-radius:4px 12px 12px 12px;box-shadow:0 14px 34px -8px rgba(0,0,0,.3);padding:10px 13px;font:500 13px/1.45 var(--f);letter-spacing:0;opacity:0;transform:translateY(-4px) scale(.96);transform-origin:0 0;transition:opacity .2s,transform .25s cubic-bezier(.2,1.3,.4,1)}
+#mate.talk .mb{opacity:1;transform:none}
+#mate.flip b{left:auto;right:6px;border-radius:10px 4px 10px 10px}#mate.flip .mb{left:auto;right:6px;border-radius:12px 4px 12px 12px;transform-origin:100% 0}
+#mate-box{position:fixed;z-index:57;pointer-events:none;outline:2px solid var(--red);outline-offset:2px;border-radius:2px;opacity:0;transition:opacity .25s}
+#mate-box.on{opacity:1}
+/* yazdırınca: tek sayfalık tanıtım ve kesilecek kartvizit */
+#prn{display:none}
+@media print{
+  @page{size:A4;margin:16mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important;color:#161616!important}
+  body>*:not(#prn){display:none!important}
+  #prn{display:block;font-family:var(--f);color:#161616;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #prn .pt{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #161616;padding-bottom:5mm}
+  #prn h1{font-size:30pt;letter-spacing:-.03em;line-height:1;margin:0}
+  #prn .rl{font-size:11pt;margin-top:2mm}#prn .lc{font-size:9pt;color:#6B6B68;text-align:right;line-height:1.5}
+  #prn .bio{font-size:10.5pt;line-height:1.55;margin:6mm 0 0;max-width:150mm}
+  #prn h2{font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:#6B6B68;margin:7mm 0 3mm;font-weight:600}
+  #prn .pj{display:grid;grid-template-columns:52mm 1fr;gap:1.6mm 6mm;font-size:10pt;line-height:1.45}
+  #prn .pj b{font-weight:600}#prn .pj span{color:#444}
+  #prn .cl{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;font-size:8.5pt;line-height:1.5}
+  #prn .cl ul{margin:0;padding:0;list-style:none}#prn .cl h3{font-size:9pt;margin:0 0 1.5mm}
+  #prn .ct{font-size:10pt;line-height:1.6}
+  #prn .bt{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;margin-top:10mm;break-inside:avoid}
+  #prn .ty{font-size:8.5pt;color:#6B6B68;max-width:80mm;line-height:1.5}
+  #prn .kv{position:relative;width:85mm;height:55mm;border:.4pt dashed #9A9A97;padding:6mm;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+  #prn .kv .n{font-size:14pt;font-weight:600;letter-spacing:-.02em}#prn .kv .r{font-size:8pt;color:#6B6B68;margin-top:1mm}
+  #prn .kv .c{font-size:7.5pt;line-height:1.55}#prn .kv i{position:absolute;right:6mm;top:6mm;width:3mm;height:3mm;border-radius:50%;background:#C8142B}
+  #prn .kv small{position:absolute;left:0;bottom:-5mm;font-size:7pt;color:#9A9A97}
+}
 /* komut paleti */
 #ck{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.28);display:flex;justify-content:center;align-items:flex-start;padding-top:16vh}
 #ck[hidden]{display:none}
@@ -461,6 +495,9 @@ body.is-print .left,body.is-print .tbx,body.is-print .canvas,body.is-print .righ
 <div id="grav" hidden></div><button type="button" id="gbtn" hidden></button>
 <div id="toast" role="status" aria-live="polite"><i></i><span></span></div>
 <button type="button" id="shk" hidden></button>
+<div id="mate" hidden aria-hidden="true"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 2 L2 21 L7.5 16 L11 24 L14 22.6 L10.6 15 L18 15 Z" fill="#C8142B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Rayme</b><span class="mb"></span></div>
+<div id="mate-box" hidden></div>
+<section id="prn" aria-hidden="true"></section>
 <div id="loupe" hidden><canvas width="11" height="11"></canvas><b><i></i><span></span></b></div>
 <div id="ov"><div class="b" id="hv" hidden></div><div class="b" id="sl" hidden><i></i><i></i><i></i><i></i><span id="bd"></span></div></div>
 <div class="lb" id="lb" hidden>
@@ -479,7 +516,7 @@ const UI = {
       size:'Görsel boyutu',mm:'Gerçek ölçü',proj:'Proje',desc:'Açıklama',big:'Büyüt',close:'Kapat',
       copy:'Kopyala',copied:'Kopyalandı',del:'Teslimler',profile:'Profil',note:'Not',card:'Kart',name:'Ad',bio:'Biyografi',info:'Bilgiler',projs:'Projeler',
       email:'E-posta',kapak:'Kapak',files:'Dosyalar',design:'Tasarım',inspect:'İncele',pins:'Yorumlar (⇧C)',grid:'Izgara (⌃G)',zoomIn:'Yakınlaştır (⌘+)',zoomOut:'Uzaklaştır (⌘−)',zoom100:'%100 (⇧0)',exp:'PDF indir',copyCss:'CSS kopyala',measure:'Seçiliyken ⌥ basılı tutup başka bir öğenin üzerine gel: aradaki mesafe kırmızıyla görünür.',role:'Unvan',kind:'Tür',rule:'Kural',list:'Liste',logo:'Logo',portrait:'Portre',city:'Şehir',contact:'İletişim',
-      inspT:'Tasarım panelini aç / kapat',inspX:'Paneli küçült',glyphs:'Glifler',gW:'Ağırlık',gCopied:'kopyalandı',ckPh:'Bir sayfa ya da komut yazın…',ckNone:'Sonuç yok',ckGo:'Sayfa',ckRul:'Cetveller',ckOl:'Anahat görünümü',ckGrid:'Izgara',ckEye:'Damlalık',ckPins:'Yorumlar',ckGly:'Glifler',ckPdf:'PDF indir',ckVcf:'Kartviziti indir',ckLang:'English',ckInsp:'Tasarım paneli',ckZ:'Yakınlaştırma %100',ckFiles:'Dosyalar',ckEgg:'Kahve molası',ckGrav:'Yerçekimi',gUp:'Toparla',shk:'Salla',shkT:'Telefonu salla, harfler dökülsün',shkOk:'Bir dahakine telefonu sallaman yeter. Telefonu eğ, harfler kaysın; tekrar salla, zıplasınlar.',shkNo:'Hareket izni verilmedi. Harfleri parmağınla tutup fırlatabilirsin.',coffee:'Kahve molası. Dosya bekleyebilir, kahve bekleyemez.',saveA:'Kaydedildi. Aslında bir şey değiştirmedin ama refleksini sevdim.',saveB:'Değişikliklerin bu tarayıcıda kaldı. Rayme’nin dosyası güvende.',noUndo:'Geri alınacak bir şey yok, her şey olması gerektiği yerde.',expT:'Dışa aktar',expV:'Rayme',expP:'Portfolyo',vcfOk:'Kartvizit indirildi, rehberine ekleyebilirsin.',ysT:'Yapım sırası',ysS:['Çizgi','Değer','Ton','Renk'],ysPlay:'▶ Oynat',ysStop:'■ Durdur',ysN:'Katmanlar final dosyadan türetilir: kontur, üç tonlu değer çalışması, gri ton ve renk.',move:'Seç (V)',hand:'El (H)',eye:'Damlalık (C)',ol:'Anahat (⌘Y)',eyeT:'Damlalık',eyeHint:'Görselin ya da bir öğenin üzerinde gezin, büyüteçte rengi gör. Tıklayınca HEX kodu kopyalanır ve aşağıya eklenir.',eyeNone:'Henüz renk alınmadı.',eyeErr:'Bu görselin rengi okunamadı.',undo:'Geri al (⌘Z)',redo:'Yinele (⇧⌘Z)',reset:'Sıfırla',
+      inspT:'Tasarım panelini aç / kapat',inspX:'Paneli küçült',glyphs:'Glifler',gW:'Ağırlık',gCopied:'kopyalandı',ckPh:'Bir sayfa ya da komut yazın…',ckNone:'Sonuç yok',ckGo:'Sayfa',ckRul:'Cetveller',ckOl:'Anahat görünümü',ckGrid:'Izgara',ckEye:'Damlalık',ckPins:'Yorumlar',ckGly:'Glifler',ckPdf:'PDF indir',ckVcf:'Kartviziti indir',ckLang:'English',ckInsp:'Tasarım paneli',ckZ:'Yakınlaştırma %100',ckFiles:'Dosyalar',ckEgg:'Kahve molası',ckGrav:'Yerçekimi',gUp:'Toparla',mH:{dbl:'Çift tıkla, bunun yapım sırasını göstereyim.',tap:'İki kez dokun, yakından bak.',eye:'I tuşuna bas, renklerimi damlalıkla al.',ol:'⌘Y ile iskelete bak, ızgara orada.',grav:'Fareyi hızlıca sağa sola salla, bak ne oluyor.',gravM:'Telefonu salla, bak ne oluyor.'},tabAway:'Dosya açık kaldı · Rayme Özgen',tabBack:'Tekrar hoş geldin. Kaldığın yer: ',hi:['Saat {t}. Ben de bu saatlerde çalışırım; ışığı senin için kıstım.','Günaydın. Kahve hazırsa dosya da hazır.','İyi günler. Kurcalamaktan çekinme, hiçbir şey bozulmaz.','İyi akşamlar. Günün son dosyası olsun.','Geç oldu, ışığı biraz kıstım.'],pr:{pj:'Seçilmiş işler',ct:'İletişim',ty:'Yazdırdığın için teşekkürler. Dosyanın asıl hâli ekranda, orası daha eğlenceli:',cut:'Kes, cüzdana koy.'},shk:'Salla',shkT:'Telefonu salla, harfler dökülsün',shkOk:'Bir dahakine telefonu sallaman yeter. Telefonu eğ, harfler kaysın; tekrar salla, zıplasınlar.',shkNo:'Hareket izni verilmedi. Harfleri parmağınla tutup fırlatabilirsin.',coffee:'Kahve molası. Dosya bekleyebilir, kahve bekleyemez.',saveA:'Kaydedildi. Aslında bir şey değiştirmedin ama refleksini sevdim.',saveB:'Değişikliklerin bu tarayıcıda kaldı. Rayme’nin dosyası güvende.',noUndo:'Geri alınacak bir şey yok, her şey olması gerektiği yerde.',expT:'Dışa aktar',expV:'Rayme',expP:'Portfolyo',vcfOk:'Kartvizit indirildi, rehberine ekleyebilirsin.',ysT:'Yapım sırası',ysS:['Çizgi','Değer','Ton','Renk'],ysPlay:'▶ Oynat',ysStop:'■ Durdur',ysN:'Katmanlar final dosyadan türetilir: kontur, üç tonlu değer çalışması, gri ton ve renk.',move:'Seç (V)',hand:'El (H)',eye:'Damlalık (C)',ol:'Anahat (⌘Y)',eyeT:'Damlalık',eyeHint:'Görselin ya da bir öğenin üzerinde gezin, büyüteçte rengi gör. Tıklayınca HEX kodu kopyalanır ve aşağıya eklenir.',eyeNone:'Henüz renk alınmadı.',eyeErr:'Bu görselin rengi okunamadı.',undo:'Geri al (⌘Z)',redo:'Yinele (⇧⌘Z)',reset:'Sıfırla',
       pos:'Konum',text:'Metin',fsize:'Boyut',track:'Espas',kern:'Kerning',color:'Renk',opacity:'Opaklık',rot:'Açı',scale:'Ölçek',
       hide:'Gizle',show:'Göster',parent:'Üst katman',child:'Alt katman',resetEl:'Sıfırla',open:'Sayfaya git',hidden:'gizli',
       kinds:{frame:'Çerçeve',group:'Grup',text:'Metin',char:'Harf',img:'Görsel'},
@@ -489,7 +526,7 @@ const UI = {
       size:'Image size',mm:'Actual size',proj:'Project',desc:'Description',big:'Enlarge',close:'Close',
       copy:'Copy',copied:'Copied',del:'Deliverables',profile:'Profile',note:'Note',card:'Card',name:'Name',bio:'Bio',info:'Details',projs:'Projects',
       email:'Email',kapak:'Cover',files:'Files',design:'Design',inspect:'Inspect',pins:'Comments (⇧C)',grid:'Grid (⌃G)',zoomIn:'Zoom in (⌘+)',zoomOut:'Zoom out (⌘−)',zoom100:'100% (⇧0)',exp:'Download PDF',copyCss:'Copy CSS',measure:'With something selected, hold ⌥ and hover another element to see the distance in red.',role:'Role',kind:'Type',rule:'Rule',list:'List',logo:'Logo',portrait:'Portrait',city:'City',contact:'Contact',
-      inspT:'Show / hide design panel',inspX:'Collapse panel',glyphs:'Glyphs',gW:'Weight',gCopied:'copied',ckPh:'Type a page or a command…',ckNone:'No results',ckGo:'Page',ckRul:'Rulers',ckOl:'Outline view',ckGrid:'Grid',ckEye:'Eyedropper',ckPins:'Comments',ckGly:'Glyphs',ckPdf:'Download PDF',ckVcf:'Download contact card',ckLang:'Türkçe',ckInsp:'Design panel',ckZ:'Zoom to 100%',ckFiles:'Files',ckEgg:'Coffee break',ckGrav:'Gravity',gUp:'Tidy up',shk:'Shake',shkT:'Shake your phone to drop the letters',shkOk:'Next time just shake your phone. Tilt it and the letters slide; shake again and they jump.',shkNo:'Motion access wasn’t allowed. You can still grab the letters and fling them.',coffee:'Coffee break. The file can wait, the coffee can’t.',saveA:'Saved. You didn’t actually change anything, but I like the reflex.',saveB:'Your changes stay in this browser. Rayme’s file is safe.',noUndo:'Nothing to undo. Everything is where it should be.',expT:'Export',expV:'Rayme',expP:'Portfolio',vcfOk:'Contact card downloaded, add it to your contacts.',ysT:'Build-up',ysS:['Line','Value','Tone','Colour'],ysPlay:'▶ Play',ysStop:'■ Stop',ysN:'Layers are derived from the final file: contour, three-tone value study, greyscale and colour.',move:'Select (V)',hand:'Hand (H)',eye:'Eyedropper (C)',ol:'Outline (⌘Y)',eyeT:'Eyedropper',eyeHint:'Move over an image or any element to see its colour in the loupe. Click to copy the HEX code and add it below.',eyeNone:'No colours picked yet.',eyeErr:'Could not read this image.',undo:'Undo (⌘Z)',redo:'Redo (⇧⌘Z)',reset:'Reset',
+      inspT:'Show / hide design panel',inspX:'Collapse panel',glyphs:'Glyphs',gW:'Weight',gCopied:'copied',ckPh:'Type a page or a command…',ckNone:'No results',ckGo:'Page',ckRul:'Rulers',ckOl:'Outline view',ckGrid:'Grid',ckEye:'Eyedropper',ckPins:'Comments',ckGly:'Glyphs',ckPdf:'Download PDF',ckVcf:'Download contact card',ckLang:'Türkçe',ckInsp:'Design panel',ckZ:'Zoom to 100%',ckFiles:'Files',ckEgg:'Coffee break',ckGrav:'Gravity',gUp:'Tidy up',mH:{dbl:'Double-click and I’ll show you how this was built.',tap:'Tap twice for a closer look.',eye:'Press I and pick my colours with the eyedropper.',ol:'⌘Y shows the skeleton. The grid is all there.',grav:'Shake the mouse quickly left and right. See what happens.',gravM:'Shake your phone. See what happens.'},tabAway:'File still open · Rayme Özgen',tabBack:'Welcome back. You were on: ',hi:['It’s {t}. I work at this hour too, so I dimmed the lights for you.','Good morning. If the coffee’s ready, so is the file.','Good afternoon. Poke around, nothing breaks.','Good evening. Make it the last file of the day.','It’s late. I dimmed the lights a little.'],pr:{pj:'Selected work',ct:'Contact',ty:'Thanks for printing. The real file lives on screen, and it’s more fun there:',cut:'Cut it out, keep it in your wallet.'},shk:'Shake',shkT:'Shake your phone to drop the letters',shkOk:'Next time just shake your phone. Tilt it and the letters slide; shake again and they jump.',shkNo:'Motion access wasn’t allowed. You can still grab the letters and fling them.',coffee:'Coffee break. The file can wait, the coffee can’t.',saveA:'Saved. You didn’t actually change anything, but I like the reflex.',saveB:'Your changes stay in this browser. Rayme’s file is safe.',noUndo:'Nothing to undo. Everything is where it should be.',expT:'Export',expV:'Rayme',expP:'Portfolio',vcfOk:'Contact card downloaded, add it to your contacts.',ysT:'Build-up',ysS:['Line','Value','Tone','Colour'],ysPlay:'▶ Play',ysStop:'■ Stop',ysN:'Layers are derived from the final file: contour, three-tone value study, greyscale and colour.',move:'Select (V)',hand:'Hand (H)',eye:'Eyedropper (C)',ol:'Outline (⌘Y)',eyeT:'Eyedropper',eyeHint:'Move over an image or any element to see its colour in the loupe. Click to copy the HEX code and add it below.',eyeNone:'No colours picked yet.',eyeErr:'Could not read this image.',undo:'Undo (⌘Z)',redo:'Redo (⇧⌘Z)',reset:'Reset',
       pos:'Position',text:'Text',fsize:'Size',track:'Tracking',kern:'Kerning',color:'Fill',opacity:'Opacity',rot:'Angle',scale:'Scale',
       hide:'Hide',show:'Show',parent:'Parent',child:'Child',resetEl:'Reset',open:'Go to page',hidden:'hidden',
       kinds:{frame:'Frame',group:'Group',text:'Text',char:'Letter',img:'Image'},
@@ -745,7 +782,7 @@ function kick(){ UNTIL = performance.now() + STAY; if(!RUN){ RUN = true; request
 function loop(now){ tick(); if(typeof frameLoop==='function') frameLoop(); if(now < UNTIL || (typeof GB!=='undefined' && GB.length)) requestAnimationFrame(loop); else RUN = false; }
 ['pointermove','pointerdown','pointerup','wheel','keydown','keyup','resize','transitionend','animationend','load'].forEach(ev=>addEventListener(ev, kick, {passive:true, capture:true}));
 addEventListener('scroll', kick, {passive:true, capture:true});
-const OWN = '#ov, #rh, #rv, #rc, #ctag, #loupe, #olh, #glab, #toast, #grav, #gbtn';
+const OWN = '#ov, #rh, #rv, #rc, #ctag, #loupe, #olh, #glab, #toast, #grav, #gbtn, #shk, #mate, #mate-box, #prn';
 new MutationObserver(ms=>{ if(ms.some(m=>!(m.target.closest ? m.target.closest(OWN) : m.target.parentElement && m.target.parentElement.closest(OWN)))) kick(); }).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['class','style','hidden','src']});
 function tick(){
   const c = $('#canvas').getBoundingClientRect();
@@ -1223,6 +1260,77 @@ $('#shk').addEventListener('click', async ()=>{ const ok = await motionOk(); shk
 setInterval(()=>{ const B = $('#shk'); const want = !shkSeen && isTouch() && canGrav() && !sel && performance.now()-IDLE > 3500 && performance.now() > 7000;
   if(want && B.hidden){ B.innerHTML = '<span aria-hidden="true">〰︎</span> '+esc(UI[lang].shk); B.title = UI[lang].shkT; B.setAttribute('aria-label', UI[lang].shkT); B.hidden = false; }
   else if(!want && !B.hidden && !canGrav()) B.hidden = true; }, 1200);
+/* ---------- Rayme'nin imleci ---------- */
+/* ara sıra dosyaya ikinci bir kullanıcı gibi girer, bir işi seçer, ziyaretçinin henüz denemediği bir şeyi söyler ve çıkar */
+const USED = new Set(); let MATE = {n:0, last:0, busy:false, seen:0};
+const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mateFree(){ return !home && !document.hidden && !reduced() && $('#lb').hidden && $('#ck').hidden && $('#grav').hidden && !document.body.classList.contains('is-print') && !drag && !MATE.busy; }
+function mateLine(fr){ const u = UI[lang].mH, wf = fr.dataset.wf, s = sections().find(x=>x.id===cur), note = s && s.proj && NOTES[lang][s.proj.id+':'+wf];
+  if(note && !USED.has('n:'+wf)) return {t:note, k:'n:'+wf};
+  const opts = [];
+  if(!USED.has('lb')) opts.push({t:isTouch() ? u.tap : u.dbl, k:'lb'});
+  if(!USED.has('grav')) opts.push({t:isTouch() ? u.gravM : u.grav, k:'grav'});
+  if(!isTouch() && !USED.has('eye')) opts.push({t:u.eye, k:'eye'});
+  if(!isTouch() && !USED.has('ol')) opts.push({t:u.ol, k:'ol'});
+  return opts.length ? opts[Math.floor(Math.random()*opts.length)] : null; }
+function mateGo(){ if(!mateFree()) return;
+  const V = view(), inV = r => r.width > 120 && r.height > 60 && r.left > V.L-4 && r.right < V.R+4 && Math.max(r.top, V.T+60) < Math.min(r.bottom, V.B-140);
+  const F = [...document.querySelectorAll('#stage .fr')].filter(f=>inV(f.getBoundingClientRect()));
+  if(!F.length) return; F.sort((a,b)=>(b.querySelector('.pin')?1:0)-(a.querySelector('.pin')?1:0));
+  const fr = F[0].querySelector('.pin') && !USED.has('n:'+F[0].dataset.wf) ? F[0] : F[Math.floor(Math.random()*F.length)];
+  const line = mateLine(fr); if(!line) return;
+  MATE.busy = true; MATE.n++; MATE.last = performance.now(); USED.add(line.k);
+  const M = $('#mate'), B = $('#mate-box'), r = fr.getBoundingClientRect();
+  const V2 = view(), tx = Math.min(r.right - 24, r.left + r.width*.62), ty = Math.max(r.top, V2.T+60) + Math.min(r.height*.3, 90)*(r.top > V2.T+60 ? 1 : .4), flip = tx > innerWidth - 300;
+  M.classList.toggle('flip', flip); M.classList.remove('talk'); M.querySelector('.mb').textContent = line.t; M.querySelector('b').textContent = 'Rayme';
+  const from = {x: innerWidth + 30, y: ty + (Math.random()*160 - 80)}, out = {x: Math.random()<.5 ? -60 : innerWidth + 60, y: innerHeight*(.2 + Math.random()*.6)};
+  const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  const fly = (a, b, ms, done)=>{ const t0 = performance.now(), cx = (a.x+b.x)/2 + (Math.random()-.5)*120, cy = Math.min(a.y,b.y) - 60;
+    const st = now=>{ const t = Math.min(1, (now-t0)/ms), e = ease(t), x = (1-e)*(1-e)*a.x + 2*(1-e)*e*cx + e*e*b.x, y = (1-e)*(1-e)*a.y + 2*(1-e)*e*cy + e*e*b.y;
+      M.style.transform = 'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'; if(t<1) requestAnimationFrame(st); else done(); }; requestAnimationFrame(st); };
+  M.style.transform = 'translate('+from.x+'px,'+from.y+'px)'; M.hidden = false;
+  fly(from, {x:tx, y:ty}, 1300, ()=>{
+    const rr = fr.getBoundingClientRect(); B.style.left = rr.left+'px'; B.style.top = rr.top+'px'; B.style.width = rr.width+'px'; B.style.height = rr.height+'px'; B.hidden = false;
+    requestAnimationFrame(()=>B.classList.add('on'));
+    setTimeout(()=>M.classList.add('talk'), 220);
+    const stay = Math.min(7000, 2600 + line.t.length*45);
+    setTimeout(()=>{ M.classList.remove('talk'); B.classList.remove('on');
+      setTimeout(()=>{ B.hidden = true; fly({x:tx, y:ty}, out, 1100, ()=>{ M.hidden = true; MATE.busy = false; }); }, 260); }, stay); }); }
+// ziyaretçi bir şeyi kendisi denediyse imleç onu bir daha önermez
+setInterval(()=>{ if(document.body.classList.contains('ol')) USED.add('ol'); if(typeof tool!=='undefined' && tool==='I') USED.add('eye');
+  if(!$('#grav').hidden) USED.add('grav'); if(!$('#lb').hidden) USED.add('lb');
+  if(home || document.hidden){ MATE.seen = 0; return; } MATE.seen += 1;
+  const now = performance.now(), quiet = now - IDLE > 2500;
+  if(MATE.n < 3 && quiet && MATE.seen >= 9 && now - MATE.last > 40000 && sections().find(x=>x.id===cur && x.proj)) mateGo(); }, 1000);
+// ziyaretçi sayfa değiştirirse ya da kaydırırsa imleç kibarca kaybolur
+['wheel','scroll','keydown','pointerdown'].forEach(ev=>addEventListener(ev, ()=>{ if(MATE.busy && !$('#mate-box').hidden){ $('#mate-box').classList.remove('on'); $('#mate-box').hidden = true; } }, {passive:true, capture:true}));
+
+/* ---------- sekme ---------- */
+const TAB = {t:document.title, ic:null, away:0, back:0};
+(()=>{ const l = document.querySelector('link[rel="icon"]'); if(l) TAB.ic = l.getAttribute('href'); })();
+document.addEventListener('visibilitychange', ()=>{ const l = document.querySelector('link[rel="icon"]');
+  if(document.hidden){ TAB.t = document.title; TAB.away = performance.now(); document.title = '● '+UI[lang].tabAway;
+    if(l && TAB.ic) l.setAttribute('href', TAB.ic.replace('%3C/svg%3E', "%3Ccircle cx='51' cy='13' r='10' fill='%23C8142B' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E")); return; }
+  document.title = TAB.t; if(l && TAB.ic) l.setAttribute('href', TAB.ic);
+  if(!home && TAB.back < 2 && performance.now() - TAB.away > 4000){ TAB.back++; const s = sections().find(x=>x.id===cur); setTimeout(()=>toast(UI[lang].tabBack + (s ? s.name : '')), 350); } });
+
+/* ---------- saate göre karşılama ---------- */
+(()=>{ let done = false; try{ done = !!sessionStorage.getItem('hi'); }catch(e){} if(done) return;
+  setTimeout(()=>{ const d = new Date(), h = d.getHours(), u = UI[lang], t = String(h).padStart(2,'0')+(lang==='tr' ? '.' : ':')+String(d.getMinutes()).padStart(2,'0');
+    const i = h<5 ? 0 : h<11 ? 1 : h<17 ? 2 : h<22 ? 3 : 4;
+    if((i===0 || i===4) && !matchMedia('(prefers-color-scheme:dark)').matches) document.documentElement.setAttribute('data-theme','dark');
+    toast(u.hi[i].replace('{t}', t)); try{ sessionStorage.setItem('hi','1'); }catch(e){} }, 1600); })();
+
+/* ---------- yazdırma ---------- */
+function buildPrn(){ const u = UI[lang], A = P.about[lang], pr = u.pr, site = 'raymeozgen.github.io/rayportfolyo', mail = 'raymeozgen@gmail.com', li = 'linkedin.com/in/rayme-ozgen-6a9b15262';
+  $('#prn').innerHTML = '<div class="pt"><div><h1>Rayme Özgen</h1><div class="rl">'+esc(A.role)+'</div></div><div class="lc">'+esc(A.loc)+'<br>'+esc(mail)+'</div></div>'
+    + '<p class="bio">'+esc(A.bio)+'</p>'
+    + '<h2>'+esc(pr.pj)+'</h2><div class="pj">'+P.data[lang].map(d=>'<b>'+esc(d.name)+'</b><span>'+esc(d.kind)+'</span>').join('')+'</div>'
+    + '<h2>&nbsp;</h2><div class="cl">'+A.cols.map(c=>'<div><h3>'+esc(c[0])+'</h3><ul>'+c[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div>'
+    + '<h2>'+esc(pr.ct)+'</h2><div class="ct">'+esc(mail)+'<br>'+esc(li)+'<br>'+esc(site)+'</div>'
+    + '<div class="bt"><div class="ty">'+esc(pr.ty)+'<br><b>'+esc(site)+'</b></div>'
+    + '<div class="kv"><i></i><div><div class="n">Rayme Özgen</div><div class="r">'+esc(A.role)+'</div></div><div class="c">'+esc(mail)+'<br>'+esc(site)+'</div><small>✂ '+esc(pr.cut)+'</small></div></div>'; }
+addEventListener('beforeprint', buildPrn);
 /* ---------- küçük sürprizler ---------- */
 function toast(msg){ const T = $('#toast'); T.querySelector('span').textContent = msg; T.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(()=>T.classList.remove('on'), 3200); }
 function vcf(){ const v = ['BEGIN:VCARD','VERSION:3.0','N:Özgen;Rayme;;;','FN:Rayme Özgen','TITLE:'+(lang==='tr' ? 'Görsel İletişim Tasarımcısı' : 'Visual Communication Designer'),'ADR;TYPE=WORK:;;;Ankara;;;'+(lang==='tr' ? 'Türkiye' : 'Türkiye'),
