@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VT3a3c8lkZwrytT4SnfMTJp9GRQzvFK2J9uQOFFsEDo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9mPQixKjh2tDFaY0Gved8NtJN0uGvdUbUoG002j2uIg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Rayme Özgen, grafik tasarımcı. Marka kimliği, basılı işler, afiş, katalog ve dijital uygulamalar. Ankara.">
@@ -106,7 +106,7 @@ body:not(.tool-H):not(.tool-I) [data-tag], body:not(.tool-H):not(.tool-I) [data-
 .nx{display:flex;justify-content:flex-end;padding:8px 0 24px}
 #nx-go{display:flex;align-items:baseline;gap:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:14px 18px;cursor:pointer;font:500 14px/1.2 var(--f)}
 #nx-go span{color:var(--mute)}#nx-go b{font-weight:600}#nx-go i{font-style:normal;transition:transform .2s}
-#nx-go:hover{border-color:var(--ink)}#nx-go:hover i{transform:translateX(4px)}
+#nx-go:hover{border-color:var(--ink)}#nx-go:hover i{transform:translateY(3px)}
 .snx{display:flex;justify-content:center;align-items:center;gap:8px;margin:56px 0 24px;color:var(--mute);font-size:13px}.snx b{color:var(--ink);font-weight:600}.snx i{font-style:normal;display:inline-block;animation:snxB 1.8s ease-in-out infinite}
 @keyframes snxB{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 #stage.sOut{transition:opacity .28s ease,transform .28s cubic-bezier(.4,0,1,1);opacity:0}#stage.sOut.sDn{transform:translateY(-48px)}#stage.sOut.sUp{transform:translateY(48px)}
@@ -656,7 +656,10 @@ function render(){
   [['#t-pins',u.pins],['#t-grid',u.grid],['#z-in',u.zoomIn],['#z-out',u.zoomOut],['#z-pct',u.zoom100],['#t-exp',u.exp],['#t-home',u.files]].forEach(([s,t])=>{ $(s).title=t; $(s).setAttribute('aria-label',t); });
   tabs();
   $('#path').textContent = '/ ' + FILE[lang] + ' / ' + sec.name;
+  const pgL = $('#pages').scrollLeft;
   $('#pages').innerHTML = S.map(s=>'<button class="row'+(s.id===cur?' on':'')+'" type="button" data-go="'+s.id+'"'+(s.id===cur?' aria-current="page"':'')+'><span class="t">'+esc(s.name)+'</span></button>').join('');
+  { const PG = $('#pages'), on = PG.querySelector('.row.on'); PG.scrollLeft = pgL;
+    if(on && PG.scrollWidth > PG.clientWidth + 2) requestAnimationFrame(()=>PG.scrollTo({left: Math.max(0, on.offsetLeft - (PG.clientWidth - on.offsetWidth)/2), behavior: reduced() ? 'auto' : 'smooth'})); }
   sel = null; hov = null; EXP.clear(); setZoom(1, true);
   let h = '<div class="counter">'+String(idx+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0')+'</div>';
   if(sec.id==='kapak'){
@@ -688,7 +691,7 @@ function render(){
       + '<div class="stack"><p'+N(u.bio,'text')+'>'+esc(nb(s.bio))+'</p><div class="small"'+N(u.del,'text')+'>'+u.del+'</div><div class="chips"'+N(u.del,'group')+'>'+s.tags.map(t=>'<span class="chip"'+N(t,'text')+'>'+esc(t)+'</span>').join('')+'</div>'
       + '<div'+N(u.info,'group')+'>'+s.rows.map(r=>'<div class="kv"'+N(r[0],'text')+'><span>'+esc(r[0])+'</span><span>'+esc(nb(r[1]))+'</span></div>').join('')+'</div><div class="small"'+N(u.note,'text')+'>'+esc(nb(s.note))+'</div></div></section>';
     s.works.forEach((w,wi)=>{ if(s.story && wi===0) return; h += wk(w, wi); });
-    if(s.id==='beyond'){ const nx = S[idx+1]; if(nx) h += '<div class="nx"><button type="button" id="nx-go" data-next="'+nx.id+'"><span>'+esc(u.pfNext)+'</span><b>'+esc(nx.name)+'</b><i aria-hidden="true">→</i></button></div>'; }
+    if(s.id==='beyond'){ const nx = S[idx+1]; if(nx) h += '<div class="nx"><button type="button" id="nx-go" data-next="'+nx.id+'"><span>'+esc(u.pfNext)+'</span><b>'+esc(nx.name)+'</b><i aria-hidden="true">↓</i></button></div>'; }
   }
   { const nx = S[idx+1]; if(nx && sec.id!=='beyond') h += '<div class="snx" aria-hidden="true"><span>'+esc(u.snx)+'</span><b>'+esc(nx.name)+'</b><i>↓</i></div>'; }
   $('#stage').innerHTML = h;
@@ -1555,6 +1558,7 @@ const SN = {acc:0, last:0, start:false, busy:false, lock:0, ty:null, tTop:false,
 function navFree(){ return !home && !document.body.classList.contains('is-print') && $('#lb').hidden && $('#pf').hidden && $('#ld').hidden && $('#ck').hidden && $('#grav').hidden && !drag && !pan && Z===1 && !SN.busy; }
 const atEnd = s => s.scrollTop + s.clientHeight >= s.scrollHeight - 4, atTop = s => s.scrollTop <= 2;
 function stepSec(d){ const S = sections(), i = S.findIndex(x=>x.id===cur), n = S[i+d]; if(!n || SN.busy) return;
+  if(d>0 && cur==='beyond'){ SN.acc = 0; SN.lock = performance.now() + 1500; pfRun(n.id); return; }
   SN.busy = true; SN.acc = 0; const st = $('#stage'), fast = reduced();
   const land = ()=>{ go(n.id); if(d<0){ const f = ()=>{ const s = scroller(); s.scrollTop = s.scrollHeight; }; requestAnimationFrame(f); setTimeout(f, 250); } };
   const end = ()=>{ SN.busy = false; SN.lock = performance.now(); };
