@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2K61lAZrsqFK8TO/19O9P4yAlYhnomad7p+kXWnR/98='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oa4+Pl/rdFzOJ7DbeKm0Mtt+cEdMqFCv8ntgL6jOVbM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Rayme Özgen, grafik tasarımcı. Marka kimliği, basılı işler, afiş, katalog ve dijital uygulamalar. Ankara.">
@@ -584,7 +584,7 @@ const UI = {
       hide:'Gizle',show:'Göster',parent:'Üst katman',child:'Alt katman',resetEl:'Sıfırla',open:'Sayfaya git',hidden:'gizli',
       kinds:{frame:'Çerçeve',group:'Grup',text:'Metin',char:'Harf',img:'Görsel'},
       none:'Bir öğenin üzerine gel, tıklayıp seç. Her başlığın her harfi ayrı bir katman; harfleri ve görselleri seçip köşesinden çekerek büyütüp küçültebilirsin.',
-      keys:[['Köşeden çek','Harfi ya da görseli büyüt / küçült'],['+  −','Adım adım büyüt / küçült (⇧ ile daha fazla)'],['⌥ + üzerine gel','Mesafeyi ölç'],['⌥ ← →','Espas (⇧ ile daha fazla)'],['⌘K','Komut paleti'],['⇧R','Cetveller'],['⌘Y','Anahat görünümü'],['C','Damlalık'],['⌘ + kaydır','Yakınlaştır'],['⇧ Enter','Üst katmanı seç'],['Enter','Alt katmanı seç'],['⌘Z','Geri al'],['Esc','Seçimi bırak'],['H / boşluk','El aracı'],['Çift tık','Görseli büyüt, katmanlarını\u00a0incele']]},
+      keys:[['Köşeden çek','Harfi ya da görseli büyüt / küçült'],['+  −','Adım adım büyüt / küçült (⇧ ile daha fazla)'],['⌥ + üzerine gel','Mesafeyi ölç'],['⌥ ← →','Espas (⇧ ile daha fazla)'],['⌘K','Komut paleti'],['⇧R','Cetveller'],['⌘Y','Anahat görünümü'],['C','Damlalık'],['⌘ + kaydır','Yakınlaştır'],['⇧ Enter','Üst katmanı seç'],['Enter','Alt katmanı seç'],['⌘Z','Geri al'],['Esc','Seçimi bırak'],['H / boşluk','El aracı; tekrar H ile ok'],['Çift tık','Görseli büyüt, katmanlarını\u00a0incele']]},
   en:{pages:'Pages',layers:'Layers',insp:'Design',cover:'Cover',about:'About',contact:'Contact',title:'Portfolio',
       size:'Image size',mm:'Actual size',proj:'Project',desc:'Description',big:'Enlarge',close:'Close',
       copy:'Copy',copied:'Copied',del:'Deliverables',profile:'Profile',note:'Note',card:'Card',name:'Name',bio:'Bio',info:'Details',projs:'Projects',
@@ -594,7 +594,7 @@ const UI = {
       hide:'Hide',show:'Show',parent:'Parent',child:'Child',resetEl:'Reset',open:'Go to page',hidden:'hidden',
       kinds:{frame:'Frame',group:'Group',text:'Text',char:'Letter',img:'Image'},
       none:'Hover over anything, click to select. Every letter of every heading is its own layer; select a letter or image and drag a corner to scale it.',
-      keys:[['Drag a corner','Scale a letter or image'],['+  −','Step size up / down (more with ⇧)'],['⌥ + hover','Measure distance'],['⌥ ← →','Tracking (more with ⇧)'],['⌘K','Command palette'],['⇧R','Rulers'],['⌘Y','Outline view'],['C','Eyedropper'],['⌘ + scroll','Zoom'],['⇧ Enter','Select parent'],['Enter','Select child'],['⌘Z','Undo'],['Esc','Deselect'],['H / space','Hand tool'],['Double-click','Enlarge image and inspect its\u00a0layers']]}};
+      keys:[['Drag a corner','Scale a letter or image'],['+  −','Step size up / down (more with ⇧)'],['⌥ + hover','Measure distance'],['⌥ ← →','Tracking (more with ⇧)'],['⌘K','Command palette'],['⇧R','Rulers'],['⌘Y','Outline view'],['C','Eyedropper'],['⌘ + scroll','Zoom'],['⇧ Enter','Select parent'],['Enter','Select child'],['⌘Z','Undo'],['Esc','Deselect'],['H / space','Hand tool; H again for the pointer'],['Double-click','Enlarge image and inspect its\u00a0layers']]}};
 let lang = 'tr';
 try{ const s = localStorage.getItem('rayme-lang'); if(s==='en'||s==='tr') lang = s; }catch(e){}
 const $ = s => document.querySelector(s);
@@ -931,7 +931,7 @@ addEventListener('keydown', e=>{
   if(k==='c'||k==='C'||k==='i'||k==='I'){ tool = 'I'; bar(); return; }
   if(k===' ' && !e.target.closest('button')){ e.preventDefault(); if(!space){ space = true; SPT = performance.now(); SPM = false; hov = null; bar(); } return; }
   if(k==='v'||k==='V'){ tool = 'V'; bar(); return; }
-  if(k==='h'||k==='H'){ tool = 'H'; hov = null; bar(); return; }
+  if(k==='h'||k==='H'){ tool = tool==='H' ? 'V' : 'H'; space = false; hov = null; bar(); return; }
   if(k==='Escape' && (tool==='I' || tool==='H')){ tool = 'V'; bar(); return; }
   if(!sel) return;
   if(k==='Escape'){ select(null); return; }
@@ -1058,7 +1058,7 @@ document.addEventListener('click', e=>{
   const car = e.target.closest('#layers .car'); const ly = e.target.closest('#layers .row[data-id]');
   if(car && ly && car.textContent){ const id = ly.dataset.id; EXP.has(id) ? EXP.delete(id) : EXP.add(id); layers(); return; }
   if(ly){ select(elById(ly.dataset.id), 'layers'); return; }
-  const tb = e.target.closest('[data-tool]'); if(tb){ tool = tb.dataset.tool; space = false; bar(); return; }
+  const tb = e.target.closest('[data-tool]'); if(tb){ tool = (tb.dataset.tool==='H' && tool==='H') ? 'V' : tb.dataset.tool; space = false; bar(); return; }
   if(e.target.closest('#t-undo')){ undo(); return; } if(e.target.closest('#t-redo')){ redo(); return; } if(e.target.closest('#t-reset')){ resetPage(); return; }
   if(e.target.closest('#lb-x')){ closeLB(); return; }
   if(e.target.closest('#lb-prev')){ stepLB(-1); return; }
