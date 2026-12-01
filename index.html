@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wy11eQoKXeiS1ZulrYf2pQGzcSldHzxka2gq6JOXjz4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JunqDC3V0vL1/cbId4p4BngwECOP+pbRorQYit8KbCQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Rayme Özgen, grafik tasarımcı. Marka kimliği, basılı işler, afiş, katalog ve dijital uygulamalar. Ankara.">
@@ -1231,6 +1231,7 @@ function glyphHTML(){ const u = UI[lang], c = GC, cp = 'U+'+c.codePointAt(0).toS
 $('#insp').addEventListener('mouseover', e=>{ const b = e.target.closest('[data-gl]'); if(!b) return; GC = b.dataset.gl; const big = $('#g-big'); if(big){ big.textContent = GC; $('#g-cp').textContent = 'U+'+GC.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'); } });
 kick();
 /* ---------- yerçekimi ---------- */
+let GLAST = 0; const GIDLE = 8000;
 let GB = [], GHIDE = [], GRAF = 0, GOFF = false, GM = {x:0, y:0, vx:0, vy:0, t:0, grab:null, gx:0, gy:0};
 const GCOPY = ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','color','backgroundColor','borderRadius','padding','border','textTransform','fontVariantNumeric','textDecoration'];
 function gravity(){
@@ -1259,7 +1260,9 @@ function gravity(){
   G.hidden = false; canvas.style.overflow = 'hidden'; const bt = $('#gbtn'); bt.innerHTML = UI[lang].gUp+' <kbd>Esc</kbd>'; bt.hidden = false; GOFF = false;
   let last = performance.now(); cancelAnimationFrame(GRAF);
   const W = V.R-V.L, H = V.B-V.T, g = 2600;
-  const step = now=>{ let dt = Math.min(1/30, (now-last)/1000); last = now; if(GOFF) return;
+  GLAST = performance.now() + 3500;
+  // kimse dokunmazsa harfler bir süre sonra kendiliğinden yerine döner
+  const step = now=>{ let dt = Math.min(1/30, (now-last)/1000); last = now; if(GOFF) return; if(now - GLAST > GIDLE){ gravUp(); return; }
     const sub = 2; dt /= sub;
     for(let s=0; s<sub; s++){
       GB.forEach(b=>{ if(b.wait>0){ b.wait -= dt; return; } if(b===GM.grab){ b.vx = (GM.x-b.w/2-b.x)*18 - 0; b.vy = (GM.y-b.h/2-b.y)*18; } else { b.vx += g*TG.x*dt; b.vy += g*TG.y*dt; } b.x += b.vx*dt; b.y += b.vy*dt; b.a += b.va*dt;
@@ -1289,9 +1292,9 @@ function gravUp(){ if($('#grav').hidden || GOFF) return; GOFF = true; cancelAnim
     if(!done){ requestAnimationFrame(anim); return; }
     GB.forEach(b=>{ if(b.el) b.el.classList.remove(b.cls); }); GHIDE.forEach(p=>p.classList.remove('gv-t')); GHIDE = []; GB = []; const G = $('#grav'); G.hidden = true; G.innerHTML = ''; canvas.style.overflow = ''; };
   requestAnimationFrame(anim); }
-$('#grav').addEventListener('pointerdown', e=>{ const G = $('#grav'), r = G.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top;
+$('#grav').addEventListener('pointerdown', e=>{ GLAST = Math.max(GLAST, performance.now()); const G = $('#grav'), r = G.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top;
   for(let i=GB.length-1; i>=0; i--){ const b = GB[i]; if(x>=b.x && x<=b.x+b.w && y>=b.y && y<=b.y+b.h){ GM.grab = b; G.classList.add('dragging'); G.setPointerCapture(e.pointerId); break; } } GM.x = x; GM.y = y; });
-$('#grav').addEventListener('pointermove', e=>{ const r = $('#grav').getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top, now = performance.now(), dt = Math.max(8, now-GM.t)/1000;
+$('#grav').addEventListener('pointermove', e=>{ GLAST = Math.max(GLAST, performance.now()); const r = $('#grav').getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top, now = performance.now(), dt = Math.max(8, now-GM.t)/1000;
   GM.vx = (x-GM.x)/dt; GM.vy = (y-GM.y)/dt; GM.x = x; GM.y = y; GM.t = now; });
 addEventListener('pointerup', ()=>{ if(GM.grab){ GM.grab = null; $('#grav').classList.remove('dragging'); } });
 $('#gbtn').addEventListener('click', gravUp);
@@ -1311,7 +1314,7 @@ let SHK = 0, SHKICK = 0; addEventListener('devicemotion', e=>{ const a = e.accel
   if(!canGrav()) return;
   if(m>28){ if(now-SHK<700) { SHK = 0; gravity(); shkDone(); } else SHK = now; } });
 // harfleri havaya at: her parçaya rastgele bir itki
-function gKick(f){ GB.forEach(b=>{ if(b.wait>0 || b===GM.grab) return; const k = f/Math.sqrt(b.m);
+function gKick(f){ GLAST = Math.max(GLAST, performance.now()); GB.forEach(b=>{ if(b.wait>0 || b===GM.grab) return; const k = f/Math.sqrt(b.m);
   b.vx += (Math.random()-.5)*1400*k - TG.x*900*k; b.vy += -(500 + Math.random()*900)*k*(TG.on ? Math.sign(TG.y)||1 : 1); }); }
 /* eğim: harfler yerdeyken yerçekimi telefonun gerçek aşağısını izler */
 const TG = {x:0, y:1, on:false};
