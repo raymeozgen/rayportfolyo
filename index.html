@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vkomfTHLEFJTK2XOaUYhHZV7YNjqQ2HoKiMIB1koEPs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dN/SxDgtK43yS8coFU+oO5RMOtUDN5pU/thmhYsWrCg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Rayme Özgen, grafik tasarımcı. Marka kimliği, basılı işler, afiş, katalog ve dijital uygulamalar. Ankara.">
@@ -109,9 +109,9 @@ body:not(.tool-H):not(.tool-I) [data-tag], body:not(.tool-H):not(.tool-I) [data-
 #nx-go:hover{border-color:var(--ink)}#nx-go:hover i{transform:translateY(3px)}
 .snx{display:flex;justify-content:center;align-items:center;gap:8px;margin:56px 0 24px;color:var(--mute);font-size:13px}.snx b{color:var(--ink);font-weight:600}.snx i{font-style:normal;display:inline-block;animation:snxB 1.8s ease-in-out infinite}
 @keyframes snxB{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-#stage.sOut{transition:opacity .28s ease,transform .28s cubic-bezier(.4,0,1,1);opacity:0}#stage.sOut.sDn{transform:translateY(-48px)}#stage.sOut.sUp{transform:translateY(48px)}
+#stage.sOut{transition:opacity .17s ease,transform .17s cubic-bezier(.4,0,1,1);opacity:0}#stage.sOut.sDn{transform:translateY(-48px)}#stage.sOut.sUp{transform:translateY(48px)}
 #stage.sIn{opacity:0}#stage.sIn.sDn{transform:translateY(64px)}#stage.sIn.sUp{transform:translateY(-64px)}
-#stage.sIn.sGo{transition:opacity .44s ease,transform .5s cubic-bezier(.2,.8,.2,1);transform:none;opacity:1}
+#stage.sIn.sGo{transition:opacity .3s ease,transform .34s cubic-bezier(.2,.8,.2,1);transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.snx i{animation:none}}
 #pf{position:fixed;inset:0;z-index:82;background:rgba(10,10,10,.28);display:flex;align-items:center;justify-content:center;padding:16px}
 #pf[hidden]{display:none}
@@ -1457,9 +1457,9 @@ function pfRun(next){ const u = UI[lang], L = $('#pf-l'), S = sections(), nx = S
   const li = [...L.children], fast = reduced(); PF = {next, nx, T:[], ready:false}; let t = 250;
   li.forEach((el,i)=>{
     PF.T.push(setTimeout(()=>{ el.classList.add('in'); el.querySelector('.ck').classList.add('sp'); }, t));
-    t += fast ? 60 : 380;
+    t += fast ? 60 : 170;
     PF.T.push(setTimeout(()=>{ const c = el.querySelector('.ck'); c.classList.remove('sp'); c.classList.add('ok'); el.querySelector('em').textContent = u.pfL[i][1]; bar.style.width = Math.round((i+1)/li.length*100)+'%'; }, t));
-    t += fast ? 20 : 100; });
+    t += fast ? 20 : 45; });
   PF.T.push(setTimeout(()=>{ PF.ready = true; li.forEach(el=>{ el.setAttribute('role','checkbox'); el.setAttribute('aria-checked','true'); el.tabIndex = 0; el.classList.add('tg'); }); pfState(); sv.focus({preventScroll:true}); }, t + 150)); }
 // tikler ziyaretçinin elinde: biri bile kalkarsa dosya kaydedilmez
 function pfState(){ if(!PF) return; const u = UI[lang], all = [...$('#pf-l').children].every(el=>el.querySelector('.ck').classList.contains('ok')), sv = $('#pf-f .ps'), st = $('#pf-st');
@@ -1474,7 +1474,7 @@ function pfEnd(){ if(!PF) return; PF.T.forEach(clearTimeout); const n = PF.next,
 function ldShow(n, nx){ const u = UI[lang], L = $('#ld'), fast = reduced();
   $('#ld-l').innerHTML = (P.logos && P.logos[n]) || ''; $('#ld-n').textContent = nx.name; $('#ld-k').textContent = nx.proj ? nx.proj.kind : ''; $('#ld-t').textContent = u.ldT;
   L.classList.remove('on','go'); L.hidden = false; void L.offsetWidth; L.classList.add('on'); requestAnimationFrame(()=>L.classList.add('go'));
-  setTimeout(()=>{ go(n); setTimeout(()=>{ L.classList.remove('on'); setTimeout(()=>{ L.hidden = true; L.classList.remove('go'); }, fast ? 0 : 320); }, fast ? 0 : 120); }, fast ? 400 : 1750); }
+  setTimeout(()=>{ go(n); setTimeout(()=>{ L.classList.remove('on'); setTimeout(()=>{ L.hidden = true; L.classList.remove('go'); }, fast ? 0 : 320); }, fast ? 0 : 120); }, fast ? 300 : 800); }
 function pfStay(){ if(!PF) return; PF.T.forEach(clearTimeout); PF = null; $('#pf').hidden = true; if(PF_RET && PF_RET.focus) try{ PF_RET.focus({preventScroll:true}); }catch(e){} }
 $('#pf-f').addEventListener('click', e=>{ const b = e.target.closest('[data-pf]'); if(!b) return; if(b.dataset.pf==='go') pfSave(); else pfStay(); });
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#nx-go'); if(b){ e.preventDefault(); pfRun(b.dataset.next); } });
@@ -1562,17 +1562,17 @@ function stepSec(d){ const S = sections(), i = S.findIndex(x=>x.id===cur), n = S
   if(fast){ land(); end(); return; }
   st.classList.add('sOut', d>0 ? 'sDn' : 'sUp');
   setTimeout(()=>{ st.classList.remove('sOut'); st.classList.add('sIn'); land(); void st.offsetWidth; st.classList.add('sGo');
-    setTimeout(()=>{ st.classList.remove('sIn','sGo','sDn','sUp'); end(); }, 520); }, 280); }
+    setTimeout(()=>{ st.classList.remove('sIn','sGo','sDn','sUp'); end(); }, 350); }, 170); }
 addEventListener('wheel', e=>{ if(e.ctrlKey || e.metaKey || !e.target.closest || !e.target.closest('#canvas') || !navFree()) return;
   const now = performance.now(), s = scroller(), dy = e.deltaY;
   if(now - SN.last > 200){ SN.acc = 0; SN.start = dy > 0 ? atEnd(s) : atTop(s); } SN.last = now;
-  if(!SN.start || now - SN.lock < 700 || !dy) return;
+  if(!SN.start || now - SN.lock < 450 || !dy) return;
   if(dy > 0 ? !atEnd(s) : !atTop(s)){ SN.start = false; return; }
-  SN.acc += dy; if(SN.acc > 110) stepSec(1); else if(SN.acc < -110) stepSec(-1); }, {passive:true});
+  SN.acc += dy; if(SN.acc > 60) stepSec(1); else if(SN.acc < -60) stepSec(-1); }, {passive:true});
 addEventListener('touchstart', e=>{ if(e.touches.length!==1 || !navFree()){ SN.ty = null; return; } const s = scroller();
   SN.ty = e.touches[0].clientY; SN.tEnd = atEnd(s); SN.tTop = atTop(s); SN.fired = false; }, {passive:true});
-addEventListener('touchmove', e=>{ if(SN.ty==null || SN.fired || !navFree() || performance.now() - SN.lock < 600) return; const s = scroller(), dy = SN.ty - e.touches[0].clientY;
-  if(SN.tEnd && atEnd(s) && dy > 90){ SN.fired = true; stepSec(1); }
+addEventListener('touchmove', e=>{ if(SN.ty==null || SN.fired || !navFree() || performance.now() - SN.lock < 400) return; const s = scroller(), dy = SN.ty - e.touches[0].clientY;
+  if(SN.tEnd && atEnd(s) && dy > 60){ SN.fired = true; stepSec(1); }
   else if(SN.tTop && atTop(s) && dy < -130){ SN.fired = true; stepSec(-1); } }, {passive:true});
 addEventListener('touchend', ()=>{ SN.ty = null; }, {passive:true});
 /* telefonda çift dokunuş: iOS çift dokunuşta dblclick göndermediği için iki dokunuş burada yakalanır */
@@ -1582,6 +1582,13 @@ canvas.addEventListener('pointerup', e=>{ if(e.pointerType!=='touch') return; co
     const t0 = now, eat = ev=>{ removeEventListener('click', eat, true); if(performance.now() - t0 < 600){ ev.stopPropagation(); ev.preventDefault(); } }; addEventListener('click', eat, true);
     const fr = el.closest('.fr'); if(fr) openLB(fr.dataset.wf); else if(el.dataset.proj) go(el.dataset.proj); return; }
   TAP = {t:now, x:e.clientX, y:e.clientY, el}; });
+
+/* sıradaki bölümün görselleri önceden yüklenir: kaydırarak geçince sayfa beklemeden açılır */
+const PRE = new Set();
+function prefetchNext(){ const S = sections(), i = S.findIndex(x=>x.id===cur), n = S[i+1]; if(!n || !n.proj || PRE.has(lang+n.id)) return; PRE.add(lang+n.id);
+  const mob = isMob(); n.proj.works.slice(0,4).forEach(w=>w.frames.slice(0,3).forEach(f=>{ const im = new Image(); im.decoding = 'async'; im.src = (mob && SRCSET) ? f.src.replace(/\.webp$/,'-800.webp') : f.src; })); }
+['scroll'].forEach(ev=>addEventListener(ev, ()=>{ if(home) return; const s = scroller(); if(s.scrollTop + s.clientHeight > s.scrollHeight - s.clientHeight*1.6) prefetchNext(); }, {passive:true, capture:true}));
+setInterval(()=>{ if(!home && !document.hidden) prefetchNext(); }, 2500);
 </script>
 
 </body>
