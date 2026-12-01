@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pVJ7D2UZsYyzMGcAto0Ixf5TivUMOK5zX4W77NU+sJU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2K61lAZrsqFK8TO/19O9P4yAlYhnomad7p+kXWnR/98='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Rayme Özgen, grafik tasarımcı. Marka kimliği, basılı işler, afiş, katalog ve dijital uygulamalar. Ankara.">
@@ -932,7 +932,7 @@ addEventListener('keydown', e=>{
   if(k===' ' && !e.target.closest('button')){ e.preventDefault(); if(!space){ space = true; SPT = performance.now(); SPM = false; hov = null; bar(); } return; }
   if(k==='v'||k==='V'){ tool = 'V'; bar(); return; }
   if(k==='h'||k==='H'){ tool = 'H'; hov = null; bar(); return; }
-  if(k==='Escape' && tool==='I'){ tool = 'V'; bar(); return; }
+  if(k==='Escape' && (tool==='I' || tool==='H')){ tool = 'V'; bar(); return; }
   if(!sel) return;
   if(k==='Escape'){ select(null); return; }
   if(k==='Enter'){ e.preventDefault();
@@ -946,8 +946,11 @@ addEventListener('keydown', e=>{
     setEd(sel, {s: Math.round(Math.max(0.2, Math.min(4, (b.s||1) + dz*(e.shiftKey?0.25:0.05)))*100)/100}); commit(sel, b); inspector(); }
 });
 let SPT = 0, SPM = false;
+// pencere odağını kaybedince boşluk tuşunun bırakılışı kaçabilir: geçici el aracı takılı kalmasın
+function handReset(){ if(space || pan){ space = false; if(pan){ pan = null; document.body.classList.remove('panning'); } bar(); } }
+addEventListener('blur', handReset); document.addEventListener('visibilitychange', ()=>{ if(document.hidden) handReset(); });
 addEventListener('keyup', e=>{ if(e.key!==' ') return;
-  if(!$('#grav').hidden){ if(!(e.target.closest && e.target.closest('input, textarea, button'))) gravUp(); return; }
+  if(!$('#grav').hidden){ if(space){ space = false; bar(); } if(!(e.target.closest && e.target.closest('input, textarea, button'))) gravUp(); return; }
   if(space){ space = false; bar(); if(!SPM && performance.now()-SPT < 260 && typeof canGrav==='function' && canGrav()) gravity(); } });
 
 /* ---------- büyütme ---------- */
@@ -1055,7 +1058,7 @@ document.addEventListener('click', e=>{
   const car = e.target.closest('#layers .car'); const ly = e.target.closest('#layers .row[data-id]');
   if(car && ly && car.textContent){ const id = ly.dataset.id; EXP.has(id) ? EXP.delete(id) : EXP.add(id); layers(); return; }
   if(ly){ select(elById(ly.dataset.id), 'layers'); return; }
-  const tb = e.target.closest('[data-tool]'); if(tb){ tool = tb.dataset.tool; bar(); return; }
+  const tb = e.target.closest('[data-tool]'); if(tb){ tool = tb.dataset.tool; space = false; bar(); return; }
   if(e.target.closest('#t-undo')){ undo(); return; } if(e.target.closest('#t-redo')){ redo(); return; } if(e.target.closest('#t-reset')){ resetPage(); return; }
   if(e.target.closest('#lb-x')){ closeLB(); return; }
   if(e.target.closest('#lb-prev')){ stepLB(-1); return; }
